@@ -1,22 +1,22 @@
 const {
-    TREASURY_ADDRESS,
-    PLATFORM_FEE,
+  TREASURY_ADDRESS,
+  PLATFORM_FEE,
 } = require('./constants');
 
 async function main() {
-    const [deployer] = await ethers.getSigners()
-    const deployerAddress = await deployer.getAddress()
-    console.log('Deploying marketplace with address:', deployerAddress)
-  
-    const marketplace = await ethers.getContractFactory('FantomMarketplace')
-    const contract = await marketplace.deploy(
-        TREASURY_ADDRESS,
-        PLATFORM_FEE
-    );
-  
-    await contract.deployed()
-  
-    console.log('Marketplace deployed at', contract.address)
+  const [deployer] = await ethers.getSigners()
+  const deployerAddress = await deployer.getAddress()
+  console.log('Deploying marketplace with address:', deployerAddress)
+
+  const marketplace = await ethers.getContractFactory('FantomMarketplace')
+  const contract = await marketplace.deploy(
+    TREASURY_ADDRESS,
+    PLATFORM_FEE
+  );
+
+  await contract.deployed()
+
+  console.log('Marketplace deployed at', contract.address)
 }
 
 // We recommend this pattern to be able to use async/await everywhere
@@ -24,7 +24,6 @@ async function main() {
 main()
 .then(() => process.exit(0))
 .catch((error) => {
-    console.error(error)
-    process.exit(1)
+  console.error(error)
+  process.exit(1)
 })
-  
